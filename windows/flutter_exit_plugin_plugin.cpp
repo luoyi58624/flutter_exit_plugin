@@ -272,13 +272,18 @@ void FlutterExitPluginPlugin::RegisterWithRegistrar(
             return reinterpret_cast<LRESULT>(icons.big_icon);
           }
 
+          // Use the actual hwnd provided by the callback; some code paths query
+          // icons on focus changes using the message target HWND.
+          const HWND target = (hwnd != nullptr) ? hwnd : top_level;
+
           if (message == WM_NCCREATE || message == WM_CREATE ||
               message == WM_SHOWWINDOW || message == WM_ACTIVATE ||
+              message == WM_ACTIVATEAPP || message == WM_NCACTIVATE ||
               message == WM_SETTINGCHANGE || message == WM_DPICHANGED ||
               message == WM_THEMECHANGED) {
-            ::PostMessageW(top_level, kMsgEnsureIcons, 0, 0);
+            ::PostMessageW(target, kMsgEnsureIcons, 0, 0);
           } else if (message == kMsgEnsureIcons) {
-            EnsureWindowIcons(top_level);
+            EnsureWindowIcons(target);
           }
           return std::nullopt;
         });
