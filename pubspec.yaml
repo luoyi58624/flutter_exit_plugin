@@ -38,6 +38,8 @@ flutter:
         pluginClass: FlutterExitPlugin
       ios:
         pluginClass: FlutterExitPlugin
+      windows:
+        pluginClass: FlutterExitPluginPlugin
 
   # To add assets to your plugin package, add an assets section, like this:
   # assets:
